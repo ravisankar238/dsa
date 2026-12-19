@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OfferReady – MNC Placement Prep for Freshers</title>
+<meta name="claude:search" content="A placement preparation site for freshers. It lists 155 top-MNC DSA interview problems filterable by company, with a new one every day, simple explanations and code, an AI tutor and mock interviewer, aptitude practice with worked solutions, and a fresher job roadmap checklist. Similar to LeetCode, GeeksforGeeks or a campus placement prep app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#f3f6ff;--card:#fff;--tx:#25304d;--mu:#6a7592;--ac:#6558f5;--onac:#fff;--ac2:#ecebff;--bd:#e1e6f7;--ok:#15935a;--bad:#e0485a;--code:#f0f2ff;--codetx:#2b3452;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e7e9ff 0,var(--bg) 280px) no-repeat,var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 16px 8px;max-width:900px;margin:auto}
+h1,h2{font-family:Georgia,"Times New Roman",serif}h1{margin:0;font-size:1.8rem;letter-spacing:.3px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:4px 0 0}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:900px;margin:14px auto 0;padding:0 16px}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+main{max-width:900px;margin:16px auto;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(101,88,245,.08)}
+.tag{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--ac2);color:var(--ac);margin:0 4px 4px 0}
+.Easy{color:var(--ok)}.Medium{color:#d97706}.Hard{color:var(--bad)}
+h2{margin:0 0 6px;font-size:1.25rem}h3{margin:16px 0 4px;font-size:1rem;color:var(--ac)}
+pre{background:var(--code);color:var(--codetx);padding:14px;border-radius:10px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+button.b{background:var(--ac);color:var(--onac);border:0;padding:9px 14px;border-radius:9px;cursor:pointer;font:inherit;margin:4px 6px 4px 0}
+button.b.alt{background:var(--ac2);color:var(--ac)}
+.ans{white-space:pre-wrap;background:var(--ac2);border-radius:10px;padding:12px;margin-top:10px}
+.list button.row{display:flex;justify-content:space-between;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font:inherit}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:9px 12px;border-radius:9px;margin:6px 0;cursor:pointer;font:inherit}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.15)}.opt.no{border-color:var(--bad);background:rgba(220,38,38,.15)}
+textarea,select,input[type=text],input[type=password]{width:100%;font:inherit;padding:10px;border-radius:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+label.ck{display:flex;gap:10px;padding:6px 0;cursor:pointer}
+.mu{color:var(--mu);font-size:.9rem}.tag.co{background:var(--ac);color:var(--onac)}
+</style>
+</head>
+<body>
+<header><h1>Offer<span>Ready</span></h1><p class="sub">Daily MNC DSA problems, aptitude, AI tutor and a fresher roadmap – everything for your first job.</p><div style="margin-top:8px"><button class="opt" id="ais" style="width:auto;display:inline-block"></button></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script>
+const P=[
+{t:"Two Sum",c:["Amazon","Google","Microsoft","TCS"],d:"Easy",tp:"Hash Map",q:"Given an array and a target, return indices of two numbers that add up to the target.",i:"For each number x, you need target − x. Instead of searching the whole array again, remember every number you have seen in a dictionary. One pass is enough.",s:["Make an empty dict: value → index.","For each number x, check if target − x is already in the dict.","If yes, return both indices. Otherwise store x."],code:"def two_sum(a, target):\n    seen = {}\n    for i, x in enumerate(a):\n        if target - x in seen:\n            return [seen[target - x], i]\n        seen[x] = i",tc:"O(n) time, O(n) space"},
+{t:"Best Time to Buy and Sell Stock",c:["Amazon","Microsoft","Infosys"],d:"Easy",tp:"Greedy",q:"Prices per day are given. Buy once, sell later once. Find the maximum profit.",i:"Walk through the days. Keep the lowest price seen so far. Selling today gives price − lowest. Track the best of these.",s:["low = infinity, best = 0.","For each price: update low, then best = max(best, price − low)."],code:"def max_profit(p):\n    low, best = float('inf'), 0\n    for x in p:\n        low = min(low, x)\n        best = max(best, x - low)\n    return best",tc:"O(n) time, O(1) space"},
+{t:"Valid Parentheses",c:["Google","Amazon","Wipro"],d:"Easy",tp:"Stack",q:"Check if a string of ()[]{} brackets is balanced and properly nested.",i:"The most recent opening bracket must be closed first – that is last-in-first-out, exactly a stack.",s:["Push every opening bracket.","On a closing bracket, the stack top must be its partner, else invalid.","At the end the stack must be empty."],code:"def valid(s):\n    pair = {')':'(', ']':'[', '}':'{'}\n    st = []\n    for ch in s:\n        if ch in pair:\n            if not st or st.pop() != pair[ch]:\n                return False\n        else:\n            st.append(ch)\n    return not st",tc:"O(n) time, O(n) space"},
+{t:"Maximum Subarray (Kadane)",c:["Microsoft","Amazon","Accenture"],d:"Medium",tp:"Dynamic Programming",q:"Find the contiguous subarray with the largest sum.",i:"At each element, either extend the running sum or start fresh. If the running sum is negative, it only hurts, so drop it.",s:["cur = best = a[0].","For each next x: cur = max(x, cur + x).","best = max(best, cur)."],code:"def max_sub(a):\n    cur = best = a[0]\n    for x in a[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best",tc:"O(n) time, O(1) space"},
+{t:"Merge Intervals",c:["Google","Meta","Amazon"],d:"Medium",tp:"Sorting",q:"Merge all overlapping intervals, e.g. [1,3],[2,6],[8,10] → [1,6],[8,10].",i:"Sort by start time. Then overlaps are always neighbours: if the next start is within the current end, extend the end.",s:["Sort intervals by start.","Put the first in result.","For each next: if start ≤ last end, set last end = max(last end, end); else append."],code:"def merge(iv):\n    iv.sort()\n    res = [iv[0]]\n    for s, e in iv[1:]:\n        if s <= res[-1][1]:\n            res[-1][1] = max(res[-1][1], e)\n        else:\n            res.append([s, e])\n    return res",tc:"O(n log n) time, O(n) space"},
+{t:"Longest Substring Without Repeating Characters",c:["Amazon","Adobe","Google","Cognizant"],d:"Medium",tp:"Sliding Window",q:"Find the length of the longest substring with all distinct characters.",i:"Keep a window [l, r] with no repeats. Move r forward. If s[r] was already inside the window, jump l just past its previous position.",s:["last = dict of char → latest index.","For each r: if s[r] seen at index ≥ l, set l = that index + 1.","Update last and the best length r − l + 1."],code:"def longest(s):\n    last, l, best = {}, 0, 0\n    for r, ch in enumerate(s):\n        if ch in last and last[ch] >= l:\n            l = last[ch] + 1\n        last[ch] = r\n        best = max(best, r - l + 1)\n    return best",tc:"O(n) time, O(k) space"},
+{t:"Reverse a Linked List",c:["Microsoft","TCS","Amazon"],d:"Easy",tp:"Linked List",q:"Reverse a singly linked list and return the new head.",i:"Walk along the list and flip each arrow to point backwards. Remember the next node before flipping, or you lose the rest of the list.",s:["prev = None, cur = head.","Save nxt = cur.next, set cur.next = prev.","Move prev = cur, cur = nxt. Return prev."],code:"def reverse(head):\n    prev, cur = None, head\n    while cur:\n        nxt = cur.next\n        cur.next = prev\n        prev, cur = cur, nxt\n    return prev",tc:"O(n) time, O(1) space"},
+{t:"Search in Rotated Sorted Array",c:["Amazon","Google","Microsoft"],d:"Medium",tp:"Binary Search",q:"A sorted array was rotated, e.g. [4,5,6,7,0,1,2]. Find a target in O(log n).",i:"After splitting at mid, one half is always sorted. Check if the target lies in the sorted half; if yes search there, else search the other.",s:["Compute mid.","If a[l] ≤ a[mid], left half is sorted: target in it? go left, else right.","Otherwise right half is sorted: same check."],code:"def search(a, t):\n    l, r = 0, len(a) - 1\n    while l <= r:\n        m = (l + r) // 2\n        if a[m] == t: return m\n        if a[l] <= a[m]:\n            if a[l] <= t < a[m]: r = m - 1\n            else: l = m + 1\n        else:\n            if a[m] < t <= a[r]: l = m + 1\n            else: r = m - 1\n    return -1",tc:"O(log n) time, O(1) space"},
+{t:"Number of Islands",c:["Amazon","Microsoft","Uber"],d:"Medium",tp:"Graph / DFS",q:"In a grid of '1' (land) and '0' (water), count the islands.",i:"Scan the grid. When you find land, you found a new island – then flood it (DFS) so all its cells are marked visited and never counted again.",s:["Loop every cell.","On '1': count += 1 and DFS to turn connected land into '0'.","DFS goes up, down, left, right."],code:"def islands(g):\n    R, C = len(g), len(g[0])\n    def dfs(r, c):\n        if 0 <= r < R and 0 <= c < C and g[r][c] == '1':\n            g[r][c] = '0'\n            dfs(r+1, c); dfs(r-1, c); dfs(r, c+1); dfs(r, c-1)\n    n = 0\n    for r in range(R):\n        for c in range(C):\n            if g[r][c] == '1':\n                n += 1; dfs(r, c)\n    return n",tc:"O(R·C) time and space"},
+{t:"Coin Change",c:["Amazon","Google","Goldman Sachs"],d:"Medium",tp:"Dynamic Programming",q:"Given coin values and an amount, find the fewest coins to make it (or −1).",i:"The best way to make amount a = 1 coin + the best way to make a − coin. Build answers from 0 up to the amount.",s:["dp[0] = 0, others = infinity.","For each amount a and each coin c ≤ a: dp[a] = min(dp[a], dp[a − c] + 1).","Answer dp[amount], or −1 if infinity."],code:"def coin_change(coins, amt):\n    dp = [0] + [float('inf')] * amt\n    for a in range(1, amt + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amt] if dp[amt] != float('inf') else -1",tc:"O(amount × coins) time, O(amount) space"}];
+const RAW=`Contains Duplicate|Amazon,Microsoft|E|Hash Set|Add each number to a set; if it is already there, return true.
+Valid Anagram|Amazon,Google|E|Hash Map|Count letters of both strings; the counts must match.
+Group Anagrams|Amazon,Meta,Google|M|Hash Map|Use the sorted word as a key and group words with the same key.
+Top K Frequent Elements|Amazon,Meta|M|Heap / Bucket|Count frequencies, then bucket by frequency or keep a min-heap of size k.
+Product of Array Except Self|Amazon,Microsoft,Meta|M|Prefix Product|Multiply prefix products going right, then suffix products going left. No division.
+Longest Consecutive Sequence|Google,Amazon|M|Hash Set|Put all numbers in a set and count only from numbers that have no x−1 neighbour.
+Move Zeroes|Meta,Amazon|E|Two Pointers|Keep a write index, copy non-zeros forward, then fill the rest with zeros.
+Container With Most Water|Amazon,Google,Adobe|M|Two Pointers|Pointers at both ends; move the shorter wall inward because only that can improve the area.
+3Sum|Amazon,Meta,Microsoft|M|Two Pointers|Sort, fix one number, find the other two with two pointers, skip duplicates.
+Trapping Rain Water|Google,Amazon,Goldman Sachs|H|Two Pointers|Water over a bar = min(left max, right max) − height. Do it with two pointers.
+Valid Palindrome|Meta,Microsoft|E|Two Pointers|Compare from both ends while skipping non-alphanumeric characters.
+Remove Duplicates from Sorted Array|Microsoft,TCS|E|Two Pointers|Keep a write index for the next unique value; copy when the value changes.
+Rotate Array|Microsoft,Amazon|M|Array|Reverse the whole array, then reverse the first k and the remaining part.
+Majority Element|Amazon,Google|E|Boyer-Moore|Keep a candidate and a count: same value +1, different −1, zero picks a new candidate.
+Sort Colors|Microsoft,Amazon|M|Three Pointers|Dutch national flag: three pointers place 0s, 1s and 2s in one pass.
+Subarray Sum Equals K|Meta,Amazon|M|Prefix Sum|Store counts of prefix sums; at each step add the count of (prefix − k).
+Minimum Window Substring|Meta,Google,Amazon|H|Sliding Window|Expand right until valid, shrink left while valid, track the smallest window.
+Longest Repeating Character Replacement|Google,Amazon|M|Sliding Window|A window is valid when its size − highest letter count ≤ k.
+Sliding Window Maximum|Amazon,Google|H|Deque|Keep a decreasing deque of indices; its front is always the window maximum.
+Merge Two Sorted Lists|Amazon,Microsoft|E|Linked List|Use a dummy node and always attach the smaller head.
+Linked List Cycle|Amazon,Microsoft,TCS|E|Fast / Slow Pointers|Slow moves 1 step, fast moves 2; they meet only if there is a cycle.
+Middle of the Linked List|Microsoft,Infosys|E|Fast / Slow Pointers|When fast reaches the end, slow is at the middle.
+Remove Nth Node From End|Amazon,Meta|M|Two Pointers|Move fast n steps ahead, then move both until fast reaches the end.
+Add Two Numbers|Amazon,Microsoft|M|Linked List|Add digit by digit with a carry, like school addition.
+LRU Cache|Amazon,Google,Microsoft|M|Design|A hash map plus a doubly linked list gives O(1) get and put.
+Daily Temperatures|Amazon,Google|M|Monotonic Stack|Keep a stack of indices with falling temperatures; pop when a warmer day arrives.
+Min Stack|Amazon,Microsoft|M|Stack|Store (value, current minimum) pairs on the stack.
+Evaluate Reverse Polish Notation|Amazon,LinkedIn|M|Stack|Push numbers; on an operator pop two, compute, push the result.
+Largest Rectangle in Histogram|Amazon,Google|H|Monotonic Stack|Keep an increasing stack; popping a bar fixes its width and gives its best rectangle.
+Binary Tree Inorder Traversal|Microsoft,Amazon|E|Tree|Visit left, node, right using recursion or an explicit stack.
+Maximum Depth of Binary Tree|Amazon,Google|E|Tree|Depth = 1 + max(depth of left, depth of right).
+Invert Binary Tree|Google,Amazon|E|Tree|Swap the left and right children at every node recursively.
+Same Tree|Amazon,Microsoft|E|Tree|Both null is true; values must match and both subtrees must match.
+Binary Tree Level Order Traversal|Amazon,Microsoft,Meta|M|BFS|Use a queue and process one whole level of nodes at a time.
+Validate Binary Search Tree|Amazon,Microsoft,Meta|M|Tree|Pass down an allowed (low, high) range; each node must lie strictly inside it.
+Lowest Common Ancestor of a BST|Amazon,Microsoft,Meta|M|BST|If both values are smaller go left, if both are bigger go right, otherwise the current node is the answer.
+Kth Smallest Element in a BST|Amazon,Google|M|BST|Inorder traversal gives sorted order; stop at the kth node.
+Diameter of Binary Tree|Meta,Amazon|E|Tree|At each node the longest path = left height + right height; track the maximum.
+Binary Tree Maximum Path Sum|Meta,Google,Amazon|H|Tree|Return the best downward gain to the parent; update the global best with node + both gains.
+Kth Largest Element in an Array|Amazon,Meta|M|Heap|Keep a min-heap of size k; its top is the kth largest.
+Merge k Sorted Lists|Amazon,Google,Meta|H|Heap|Keep a min-heap of the list heads; pop the smallest and push its next node.
+Find Median from Data Stream|Amazon,Google|H|Two Heaps|A max-heap for the lower half and a min-heap for the upper half, kept balanced.
+Course Schedule|Amazon,Google,Microsoft|M|Topological Sort|Detect a cycle in the prerequisite graph using Kahn’s BFS.
+Clone Graph|Meta,Amazon|M|Graph|DFS with a map from old node to copy so cycles do not repeat.
+Rotting Oranges|Amazon,Microsoft|M|Multi-source BFS|Start BFS from all rotten oranges together; each level is one minute.
+Pacific Atlantic Water Flow|Google,Amazon|M|Graph|DFS inward from each ocean border; the answer is cells reached from both.
+Word Ladder|Amazon,Google,Meta|H|BFS|BFS over words that differ by one letter; the first hit is the shortest path.
+Climbing Stairs|Amazon,Google,TCS|E|DP|ways(n) = ways(n−1) + ways(n−2), just like Fibonacci.
+House Robber|Amazon,Google,Microsoft|M|DP|best(i) = max(skip: best(i−1), rob: best(i−2) + money).
+Longest Increasing Subsequence|Amazon,Microsoft,Google|M|DP|dp[i] = 1 + best dp[j] over smaller earlier values; or use a tails array with binary search.
+Longest Common Subsequence|Amazon,Google|M|DP|2D table: match → 1 + diagonal, otherwise max(up, left).
+Word Break|Amazon,Google,Meta|M|DP|dp[i] is true if some dp[j] is true and s[j:i] is in the dictionary.
+Unique Paths|Amazon,Google|M|DP|paths(r,c) = paths from the top + paths from the left.
+Edit Distance|Amazon,Google,Microsoft|H|DP|dp[i][j] = the cheapest of insert, delete or replace on the two prefixes.
+Partition Equal Subset Sum|Amazon,Google|M|DP|0/1 knapsack: can some subset reach half of the total?
+Jump Game|Amazon,Microsoft|M|Greedy|Track the farthest reachable index; fail if you stand beyond it.
+Subsets|Amazon,Meta|M|Backtracking|For each element choose include or exclude and record every path.
+Permutations|Amazon,Microsoft,Meta|M|Backtracking|Build one element at a time, mark used ones, undo after each branch.
+Combination Sum|Amazon,Google|M|Backtracking|Try each candidate repeatedly while the remaining sum stays non-negative.
+N-Queens|Google,Amazon|H|Backtracking|Place one queen per row; track used columns and diagonals to prune.
+Find Minimum in Rotated Sorted Array|Amazon,Microsoft|M|Binary Search|Compare mid with the right end to decide which half holds the minimum.
+Koko Eating Bananas|Amazon,Google|M|Binary Search on Answer|Binary search the eating speed; check feasibility by summing hours.
+Median of Two Sorted Arrays|Google,Amazon,Microsoft|H|Binary Search|Binary search the partition of the smaller array so left halves ≤ right halves.
+Single Number|Amazon,Microsoft,Infosys|E|Bit Manipulation|XOR all numbers; pairs cancel and the single one remains.
+Number of 1 Bits|Microsoft,Apple|E|Bit Manipulation|n &= n−1 removes the lowest set bit; count the steps.
+Counting Bits|Amazon,Google|E|DP + Bits|bits(i) = bits(i >> 1) + (i & 1).
+Reverse Integer|Amazon,Apple|M|Math|Pop digits with % 10, push them to the result, and check 32-bit overflow.
+Palindrome Number|Amazon,Microsoft,TCS|E|Math|Reverse the second half of the digits and compare with the first half.
+Roman to Integer|Amazon,Microsoft,Infosys|E|Hash Map|Add values; subtract when a smaller value comes before a bigger one.
+Longest Palindromic Substring|Amazon,Microsoft,Google|M|Expand Around Center|Expand from every center (odd and even) and keep the longest.
+Best Time to Buy and Sell Stock II|Amazon,Microsoft|M|Greedy|Add up every positive day-to-day price rise.
+Set Matrix Zeroes|Microsoft,Amazon|M|Matrix|Use the first row and column as markers, then zero the marked rows and columns.
+Spiral Matrix|Amazon,Microsoft,Google|M|Matrix|Walk the four borders inward, shrinking top, bottom, left and right each loop.
+Rotate Image|Amazon,Microsoft,Apple|M|Matrix|Transpose the matrix, then reverse each row.
+Search a 2D Matrix|Amazon,Microsoft|M|Binary Search|Treat the matrix as one sorted list of rows × cols items and binary search it.
+Find All Duplicates in an Array|Amazon,Microsoft|M|Array Marking|Use each value as an index and flip the sign there; a second visit means a duplicate.
+First Missing Positive|Amazon,Google,Microsoft|H|Cyclic Sort|Place each number x at index x−1; the first index that mismatches is the answer.
+Next Permutation|Google,Amazon,Microsoft|M|Array|Find the rightmost ascent, swap with the next larger value on its right, reverse the tail.
+Two Sum II (Sorted Input)|Amazon,Microsoft|M|Two Pointers|Start at both ends; a big sum moves the right pointer left, a small sum moves the left pointer right.
+4Sum|Amazon,Google|M|Two Pointers|Sort, fix two numbers, find the other two with two pointers, skip duplicates.
+Longest Common Prefix|Amazon,Google,TCS|E|String|Compare character by character across all strings until one differs.
+Reverse Words in a String|Microsoft,Amazon|M|String|Split on spaces, drop empties, reverse the list and join.
+String to Integer (atoi)|Amazon,Microsoft|M|String|Skip spaces, read the sign, read digits, and clamp to the 32-bit range.
+Implement strStr()|Amazon,Microsoft,Infosys|E|String|Slide the needle over the haystack and compare; KMP makes it O(n).
+Count and Say|Amazon,Microsoft|M|String|Build each term by reading the runs of equal digits in the previous term.
+Permutation in String|Microsoft,Amazon|M|Sliding Window|Keep a fixed-size window with letter counts and compare with the pattern counts.
+Find All Anagrams in a String|Amazon,Meta|M|Sliding Window|Same fixed window; record the start index whenever the counts match.
+Palindromic Substrings|Meta,Amazon|M|Expand Around Center|Expand from every center and count each valid palindrome.
+Encode and Decode Strings|Google,Meta|M|Design|Prefix each string with its length and a separator so decoding is unambiguous.
+Minimum Size Subarray Sum|Amazon,Meta|M|Sliding Window|Grow right, shrink left while sum ≥ target, track the shortest length.
+Fruit Into Baskets|Google,Amazon|M|Sliding Window|Longest window with at most two distinct values, using a count map.
+Maximum Product Subarray|Amazon,Microsoft,LinkedIn|M|DP|Track both max and min product ending here, since a negative can flip them.
+Palindrome Linked List|Amazon,Microsoft|E|Linked List|Reverse the second half in place and compare it with the first half.
+Intersection of Two Linked Lists|Amazon,Microsoft|E|Two Pointers|When a pointer ends, send it to the other list’s head; they meet at the intersection.
+Reorder List|Amazon,Microsoft|M|Linked List|Find the middle, reverse the second half, then merge the two halves alternately.
+Copy List with Random Pointer|Amazon,Microsoft,Meta|M|Linked List|Map each old node to its copy, then wire the next and random pointers.
+Reverse Nodes in k-Group|Amazon,Google,Microsoft|H|Linked List|Reverse each block of k nodes and reconnect; leave a final short block alone.
+Swap Nodes in Pairs|Amazon,Microsoft|M|Linked List|Use a dummy head and swap each adjacent pair by rewiring next pointers.
+Sort List|Amazon,Microsoft|M|Merge Sort|Split at the middle, sort both halves recursively, then merge.
+Remove Linked List Elements|Amazon,Microsoft|E|Linked List|Use a dummy node so removing the head is not a special case.
+Implement Queue using Stacks|Amazon,Microsoft|E|Stack|Push to an input stack; when popping, refill an empty output stack from the input stack.
+Next Greater Element|Amazon,Google|E|Monotonic Stack|Scan from the right, popping smaller values; the stack top is the answer.
+Decode String|Google,Amazon,Meta|M|Stack|Keep a stack of (count, text); on ] pop and repeat the text count times.
+Asteroid Collision|Amazon,Uber|M|Stack|Push right-movers; a left-mover pops smaller right-movers until it survives or dies.
+Generate Parentheses|Google,Amazon,Meta|M|Backtracking|Add ( while opens < n, and add ) while closes < opens.
+Symmetric Tree|Amazon,Microsoft|E|Tree|Compare the left subtree with a mirror of the right subtree recursively.
+Path Sum|Amazon,Microsoft|E|Tree|Subtract the node value going down; at a leaf the remainder must be zero.
+Construct Tree from Preorder and Inorder|Amazon,Microsoft,Google|M|Tree|Preorder gives roots; find each root in inorder to split left and right.
+Binary Tree Right Side View|Amazon,Meta|M|BFS|Do level order and keep the last node of every level.
+Serialize and Deserialize Binary Tree|Amazon,Google,Meta|H|Tree|Preorder with null markers; rebuild by reading in the same order.
+Balanced Binary Tree|Amazon,Microsoft|E|Tree|Compute heights bottom-up and return −1 as soon as any node is unbalanced.
+Subtree of Another Tree|Amazon,Microsoft|E|Tree|At each node check whether the tree starting there equals the other tree.
+Count Good Nodes in Binary Tree|Microsoft,Amazon|M|DFS|Carry the maximum value seen on the path; count nodes that are ≥ it.
+Flatten Binary Tree to Linked List|Microsoft,Amazon|M|Tree|Move each left subtree to the right, attaching the old right subtree at its tail.
+Zigzag Level Order Traversal|Amazon,Microsoft|M|BFS|Normal level order, but reverse every second level.
+Number of Connected Components|Amazon,Google|M|Union Find|Union each edge; components = nodes minus successful unions.
+Graph Valid Tree|Google,Meta|M|Union Find|A valid tree has exactly n−1 edges and no cycle.
+Network Delay Time|Amazon,Google|M|Dijkstra|Run Dijkstra from the source; the answer is the largest shortest distance.
+Cheapest Flights Within K Stops|Amazon,Google|M|Bellman-Ford|Relax all edges k+1 times, using a copy of the distances each round.
+Surrounded Regions|Amazon,Google|M|DFS|Mark O cells connected to the border as safe, then flip the rest.
+Max Area of Island|Amazon,Microsoft|M|DFS|DFS from each land cell returning its area; track the maximum.
+Task Scheduler|Amazon,Meta|M|Greedy|Idle time is set by the most frequent task: (maxfreq−1)×(n+1) + number of tasks with maxfreq.
+K Closest Points to Origin|Amazon,Meta|M|Heap|Keep a max-heap of size k ordered by squared distance.
+Reorganize String|Amazon,Google|M|Heap|Always place the most frequent remaining letter that differs from the last one.
+Meeting Rooms II|Amazon,Google,Meta|M|Heap|Sort by start; a min-heap of end times gives the rooms needed.
+Insert Interval|Google,Amazon|M|Intervals|Add earlier intervals, merge those overlapping the new one, then add the rest.
+Non-overlapping Intervals|Amazon,Google|M|Greedy|Sort by end; keep intervals that start after the last kept end and count removals.
+Min Cost Climbing Stairs|Amazon,Google|E|DP|Cost to reach step i = the cheaper of the previous two steps plus the current cost.
+Decode Ways|Amazon,Google,Meta|M|DP|dp[i] adds dp[i−1] for a valid single digit and dp[i−2] for a valid pair.
+Target Sum|Google,Meta|M|DP|Count subsets that reach (total + target) / 2, a knapsack count.
+Best Time to Buy and Sell Stock with Cooldown|Amazon,Google|M|DP|Track three states each day: holding, just sold, resting.
+Gas Station|Amazon,Google|M|Greedy|If total gas ≥ total cost a start exists; restart whenever the running tank goes negative.
+Candy|Amazon,Google|H|Greedy|Pass left to right, then right to left, to satisfy both neighbour rules.
+Minimum Path Sum|Amazon,Google|M|DP|dp(r,c) = cell + min(top, left).
+Combination Sum II|Amazon,Meta|M|Backtracking|Sort, skip duplicate values at the same depth, use each number once.
+Letter Combinations of a Phone Number|Amazon,Google,Meta|M|Backtracking|Pick one letter per digit recursively and join the choices.
+Word Search|Amazon,Microsoft,Meta|M|Backtracking|DFS from each cell, marking visited cells and unmarking on return.
+Palindrome Partitioning|Amazon,Google|M|Backtracking|Cut where the prefix is a palindrome, then recurse on the remainder.
+Search Insert Position|Amazon,Microsoft,TCS|E|Binary Search|Standard binary search; the final left pointer is the insert position.
+Sqrt(x)|Amazon,Microsoft,Apple|E|Binary Search|Binary search the largest m with m × m ≤ x.
+Happy Number|Amazon,Microsoft,Infosys|E|Hash Set|Repeat the sum of squared digits; reaching 1 means happy, a repeat means a cycle.
+FizzBuzz|Amazon,TCS,Wipro|E|Basics|Check divisibility by 15 first, then 3, then 5.
+Power of Two|Amazon,Microsoft|E|Bit Manipulation|A positive n is a power of two if n & (n−1) equals 0.
+Pow(x, n)|Meta,Google,LinkedIn|M|Math|Fast exponentiation: square the base and halve n each step.
+Excel Sheet Column Title|Amazon,Microsoft|E|Math|Repeatedly subtract 1, take % 26 as a letter, then divide by 26.`;
+RAW.trim().split("\n").forEach(l=>{const [t,c,d,tp,i]=l.split("|");P.push({t,c:c.split(","),d:{E:"Easy",M:"Medium",H:"Hard"}[d],tp,q:"Classic LeetCode problem. Tap the AI button below for the full statement, examples and code.",i})});
+const A=[
+{q:"A train 150 m long passes a pole in 15 seconds. What is its speed in km/h?",o:["30","36","40","45"],a:1,e:"Speed = 150/15 = 10 m/s. Multiply by 18/5 to get km/h: 10 × 3.6 = 36."},
+{q:"A can do a job in 12 days and B in 24 days. Working together, in how many days?",o:["6","8","9","10"],a:1,e:"Per day: 1/12 + 1/24 = 3/24 = 1/8. So 8 days."},
+{q:"The price rises 20% and then falls 20%. Net change?",o:["No change","4% decrease","4% increase","2% decrease"],a:1,e:"1.2 × 0.8 = 0.96, so the price is 4% lower."},
+{q:"Find the next number: 2, 6, 12, 20, 30, ?",o:["40","42","44","36"],a:1,e:"Differences are 4, 6, 8, 10, so next is +12: 30 + 12 = 42. (Terms are n × (n+1).)"},
+{q:"Simple interest on ₹5000 at 8% per year for 3 years?",o:["₹1000","₹1200","₹1500","₹1800"],a:1,e:"SI = P·R·T/100 = 5000 × 8 × 3 / 100 = ₹1200."},
+{q:"In how many ways can the letters of the word LEVEL be arranged?",o:["30","60","120","24"],a:0,e:"5 letters with L repeated 2 times and E repeated 2 times: 5!/(2!·2!) = 120/4 = 30."},
+{q:"A bag has 3 red and 5 blue balls. Probability that one random ball is red?",o:["3/5","3/8","5/8","1/3"],a:1,e:"Favourable 3, total 8, so 3/8."},
+{q:"If CAT is coded as DBU, how is DOG coded?",o:["EPH","EPG","FPH","DPH"],a:0,e:"Each letter moves +1: C→D, A→B, T→U. So D→E, O→P, G→H = EPH."},
+{q:"Average of 5 numbers is 20. One number, 30, is removed. New average of the remaining 4?",o:["17.5","18","18.5","20"],a:0,e:"Total = 100. Remove 30 → 70. 70/4 = 17.5."},
+{q:"A pipe fills a tank in 10 hours and a leak empties it in 15 hours. Time to fill with both open?",o:["25 h","30 h","20 h","12 h"],a:1,e:"Net rate = 1/10 − 1/15 = 1/30 per hour, so 30 hours."}];
+const R=[
+["Month 1–2: Foundations",["Pick one language (Python, Java or C++) and master it","Arrays, strings, hashing basics","Recursion and time/space complexity (Big-O)","Solve 1 DSA problem every day (use the Daily tab)"]],
+["Month 3–4: Core DSA",["Two pointers, sliding window, binary search","Linked list, stack, queue","Trees, BST, heaps, graphs (BFS/DFS)","Dynamic programming basics","Reach 150+ solved problems"]],
+["CS Fundamentals (asked in every interview)",["OOP: 4 pillars, with real examples","DBMS: normalization, ACID, joins, indexing","SQL: 30 query practice questions","Operating Systems: process vs thread, deadlock, scheduling","Computer Networks: OSI, TCP vs UDP, HTTP, DNS"]],
+["Aptitude and Reasoning",["Percentages, ratio, profit and loss","Time, speed, distance, work","Permutation, combination, probability","Series, coding-decoding, puzzles","Take a timed mock test weekly"]],
+["Projects, Resume and Profile",["2–3 solid projects on GitHub with clear README","One-page resume, quantified achievements","LinkedIn profile and GitHub cleaned up","Prepare to explain every line of your resume"]],
+["Interview Skills",["Think aloud: clarify, brute force, optimise, code, test","Prepare Tell me about yourself (60 seconds)","HR answers: strengths, weaknesses, why this company","STAR stories for teamwork, conflict, failure","Do 5 AI mock interviews (Mock tab)"]]];
+const $=s=>document.querySelector(s);
+const tabs=[["daily","Daily DSA"],["all","All Problems"],["apt","Aptitude"],["tutor","AI Tutor"],["mock","Mock Interview"],["road","Roadmap"],["prov","Gemini API"],["set","Settings"]];
+let cur="daily",pi=0,sampleP=null;
+const dayN=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const todayI=dayN%P.length;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const PV={gemini:{n:'Google Gemini',m:'gemini-3.5-flash-lite',u:'aistudio.google.com/apikey'}};
+const OLD=['gemini-2.5-flash','llama-3.3-70b-versatile','meta-llama/llama-3.3-70b-instruct:free'];
+const FULLQ='Explain this problem fully for a fresher. Give: 1) problem statement with a small example, 2) brute-force idea, 3) optimal idea in simple words, 4) step-by-step dry run, 5) clean commented Python code, 6) time and space complexity, 7) common mistakes. Plain text only, no markdown symbols.';
+function getKeys(){const o={...store.get('keys',{})};if(!o.gemini&&store.get('gk',''))o.gemini=store.get('gk','');return o}
+async function llm(prompt){
+  const keys=getKeys(),mods=store.get('mods',{});let last='';
+  for(const p of Object.keys(PV)){const k=keys[p];if(!k)continue;const md=(mods[p]&&!OLD.includes(mods[p]))?mods[p]:PV[p].m;
+    try{let r,j,t='';
+      if(p==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(md)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});j=await r.json();t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text||'').join('')}
+      else{r=await fetch(p==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:md,messages:[{role:'user',content:prompt}]})});j=await r.json();t=j.choices?.[0]?.message?.content||''}
+      if(r.ok&&t)return t;last=PV[p].n+': '+(j.error?.message||r.status)
+    }catch(e){last=PV[p].n+': network error'}}
+  throw new Error(last||'no key added')}
+function provUI(m){
+  const chk=store.get('chk','2026-12-19'),days=Math.max(0,Math.floor((Date.now()-new Date(chk).getTime())/864e5));
+  const R=[['Google Gemini','https://aistudio.google.com/apikey','Free tier on the current Flash models, no card or phone needed. Free-tier prompts may be used to improve Google products, so keep private data out.','gemini-3.5-flash-lite (fast, best for daily limits). For smarter answers try gemini-3.6-flash.']];
+  const L=[['Open Google AI Studio (see your exact free limits)','https://aistudio.google.com/'],['Gemini API rate limits','https://ai.google.dev/gemini-api/docs/rate-limits'],['Gemini API pricing and free tier','https://ai.google.dev/pricing']];
+  const open=u=>window.open(u,'_blank','noopener');
+  const top=el(`<div class="card"><h2>Free Gemini API</h2><p class="mu">Limits last confirmed on 19 Dec 2026. Free plans change without notice, so re-check about once a week.</p><div class="ans" id="rm"></div><button class="b alt">I re-checked today</button></div>`).firstChild;
+  top.querySelector('#rm').textContent=days>=7?'It has been '+days+' days since your last re-check. Open the lists below and confirm the limits and model names, then update Settings if needed.':'Last re-check: '+days+' day(s) ago. Next one is due in about a week.';
+  top.querySelector('button').onclick=()=>{store.set('chk',new Date().toISOString().slice(0,10));render()};
+  m.append(top);
+  R.forEach(([n,u,d,mo])=>{const c=el(`<div class="card"><h3>${esc(n)}</h3><p>${esc(d)}</p><p class="mu">Model name to use: <b>${esc(mo)}</b></p><button class="b">Get free key</button></div>`).firstChild;c.querySelector('button').onclick=()=>open(u);m.append(c)});
+  const rc=el(`<div class="card"><h3>Check for changes</h3></div>`).firstChild;
+  L.forEach(([t,u])=>{const b=document.createElement('button');b.className='opt';b.textContent=t+' ↗';b.onclick=()=>open(u);rc.append(b)});
+  rc.append(el(`<p class="mu">Keep your keys private and never paste them into public pages. Add them in the Settings tab.</p>`).firstChild);
+  m.append(rc)}
+function statusChip(){const b=document.querySelector('#ais');if(!b)return;const k=Object.values(getKeys()).some(Boolean);b.textContent=k?'AI: your Gemini key is saved ✓':(typeof claude!=='undefined'?'AI: built-in Claude is active here':'AI: not set up – tap to add your Gemini key');b.onclick=()=>{cur='set';render()}}
+function backupCard(){
+  const c=el(`<div class="card"><h3>Use on another device</h3><p class="mu">Keys are stored per device, so add your Gemini key once on each phone or laptop. To carry progress and saved solutions across, export a backup here and import it on the other device.</p><label class="ck"><input type="checkbox" id="ik"> <span>Include my API key (only if you will keep the file private)</span></label><button class="b">Export backup</button><button class="b alt">Import backup</button><input type="file" accept=".json,application/json" hidden><span class="mu" id="bm"></span></div>`).firstChild;
+  const [ex,im]=c.querySelectorAll('button'),fi=c.querySelector('input[type=file]'),ms=c.querySelector('#bm');
+  ex.onclick=()=>{const d={v:1,solved:store.get('solved',[]),road:store.get('road',{}),sol:store.get('sol',{})};if(c.querySelector('#ik').checked)d.keys=getKeys();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='offerready-backup.json';document.body.append(a);a.click();a.remove();ms.textContent=' Backup file created'};
+  im.onclick=()=>fi.click();
+  fi.onchange=async()=>{try{const d=JSON.parse(await fi.files[0].text());if(Array.isArray(d.solved))store.set('solved',d.solved.filter(Number.isInteger));if(d.road&&typeof d.road==='object')store.set('road',d.road);if(d.sol&&typeof d.sol==='object'){const s={...store.get('sol',{})};for(const k in d.sol)if(typeof d.sol[k]==='string')s[k]=d.sol[k];store.set('sol',s)}if(d.keys&&typeof d.keys.gemini==='string')store.set('keys',{gemini:d.keys.gemini});ms.textContent=' Imported ✓';statusChip()}catch(e){ms.textContent=' That file could not be read'}};
+  return c}
+function settingsUI(m){
+  const keys=getKeys(),mods=store.get('mods',{});
+  const c=el(`<div class="card"><h2>AI Settings (Google Gemini)</h2><p class="mu">Add your free Google Gemini key. It stays only in this browser and is sent only to Google.</p><div id="pv"></div><button class="b">Save</button><button class="b alt" id="tt">Test AI</button><span class="mu" id="ok"></span><div class="ans" id="tr" hidden></div></div>`).firstChild;
+  const inp={};
+  Object.entries(PV).forEach(([id,v])=>{const d=el(`<div><h3>${v.n}</h3><p class="mu">Free key from <b>${v.u}</b></p><input type="password" placeholder="Paste key"><input type="text" list="gml" placeholder="Model name" style="margin-top:6px"><datalist id="gml"><option value="gemini-3.5-flash-lite"><option value="gemini-3.6-flash"><option value="gemini-3-flash-preview"><option value="gemini-3.1-flash-lite"></datalist></div>`).firstChild;const [a,b]=d.querySelectorAll('input');a.value=keys[id]||'';b.value=(mods[id]&&!OLD.includes(mods[id]))?mods[id]:v.m;inp[id]=[a,b];c.querySelector('#pv').append(d)});
+  const save=()=>{const k={},mo={};for(const id in inp){k[id]=inp[id][0].value.trim();mo[id]=inp[id][1].value.trim()||PV[id].m}store.set('keys',k);store.set('mods',mo);store.set('gk','')};
+  const [sv,tb]=c.querySelectorAll('button'),tr=c.querySelector('#tr');
+  sv.onclick=()=>{save();c.querySelector('#ok').textContent=' Saved ✓'};
+  tb.onclick=()=>{save();tr.hidden=false;ai('Reply with one short friendly sentence confirming that you are working.',tr,tb)};
+  const g=el(`<div class="card"><h3>How to get a free key (2 minutes)</h3><ol><li>Open <b>aistudio.google.com/apikey</b>.</li><li>Sign in with any Google account.</li><li>Tap <b>Create API key</b> and copy it.</li><li>Paste it here, tap <b>Save</b>, then <b>Test AI</b>.</li></ol><p class="mu">Free plans have daily limits, so if you see a limit error, try again later. Never post your key publicly.</p></div>`).firstChild;
+  const d=el(`<div class="card"><h3>Put this site on your phone (free)</h3><ol><li>Create a free GitHub account and a new repository.</li><li>Upload the site file renamed to <b>index.html</b>.</li><li>Repository Settings, then Pages, choose the main branch and save.</li><li>Open the link on your phone and use Add to Home Screen.</li></ol></div>`).firstChild;
+  m.append(c,g,backupCard(),d)}
+function bulkCard(){
+  const todo=()=>P.filter(p=>!p.code&&!store.get('sol',{})[p.t]);
+  const c=el(`<div class="card"><b>Full solutions for every problem</b><p class="mu">Writes a complete explanation and code for each problem using your free AI keys and saves it on this device, so it opens instantly and offline afterwards. Keep this tab open while it runs. If a daily limit is hit it waits and retries; run it again tomorrow to finish.</p><button class="b"></button><button class="b alt">Stop</button><div class="mu" id="pg"></div></div>`).firstChild;
+  const [go,stop]=c.querySelectorAll('button'),pg=c.querySelector('#pg');let run=false;
+  const upd=()=>{go.textContent='Generate missing solutions ('+todo().length+' left)'};upd();
+  go.onclick=async()=>{if(run)return;if(!Object.values(getKeys()).some(Boolean)){pg.textContent='Add a free key in Settings first.';return}
+    run=true;let n=0;
+    for(const p of todo()){if(!run)break;pg.textContent='Writing: '+p.t+' ('+(++n)+')';let t=null;
+      for(let a=0;a<3&&!t&&run;a++){try{t=await llm(`LeetCode problem: ${p.t}. Hint: ${p.i}\n\n`+FULLQ)}catch(e){pg.textContent='Waiting (limit or network): '+e.message;await new Promise(r=>setTimeout(r,20000))}}
+      if(t){const s=store.get('sol',{});s[p.t]=t;store.set('sol',s);upd()}
+      await new Promise(r=>setTimeout(r,4000))}
+    pg.textContent=run?'Done ✓':'Stopped.';run=false};
+  stop.onclick=()=>{run=false};return c}
+async function gem(prompt,out,btn){
+  const k=store.get("gk",""),md=store.get("gm","gemini-2.5-flash");
+  btn&&(btn.disabled=true);out.textContent="Thinking...";
+  try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(md)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const j=await r.json();
+  out.textContent=r.ok?(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join(""):"Gemini error: "+(j.error?.message||r.status)}
+  catch(e){out.textContent="Could not reach Gemini. Check your internet, API key and model name in Settings."}
+  btn&&(btn.disabled=false)}
+async function ai(prompt,out,btn){
+  let kerr='';if(Object.values(getKeys()).some(Boolean)){btn&&(btn.disabled=true);out.textContent='Thinking...';try{const t=await llm(prompt);btn&&(btn.disabled=false);out.textContent=t;return t}catch(e){kerr=e.message;btn&&(btn.disabled=false)}}
+  if(!sampleP)sampleP=typeof claude==="undefined"?Promise.resolve(null):claude.use("sample");
+  const sm=await sampleP;
+  if(!sm){out.textContent=(kerr?"Gemini error – "+kerr+". Check your key in Settings.":"AI is not set up yet. Open Settings and add your free Gemini key.");return}
+  btn&&(btn.disabled=true);out.textContent="Thinking...";
+  try{const r=await sm(prompt,{cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text||out.textContent;btn&&(btn.disabled=false);return out.textContent}
+  catch(e){out.textContent=e.code==="not_granted"?"AI access was declined.":"Could not get an answer now. Please try again in a moment."}
+  btn&&(btn.disabled=false)}
+function el(h){const d=document.createElement("div");d.innerHTML=h;return d}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function problem(i,daily){
+  const p=P[i],box=el(`<div class="card">${daily?'<div class="mu">Problem of the day · '+new Date().toDateString()+'</div>':''}
+  <h2>${esc(p.t)} <span class="${p.d}" style="font-size:.9rem">${p.d}</span></h2>
+  <div class="mu">Asked by</div><div>${p.c.map(x=>'<span class="tag co">'+esc(x)+'</span>').join("")}<span class="tag">${esc(p.tp)}</span></div>
+  <p>${esc(p.q)}</p>
+  <h3>Simple idea</h3><p>${esc(p.i)}</p>
+  ${p.code?`<h3>Steps</h3><ol>${p.s.map(x=>'<li>'+esc(x)+'</li>').join("")}</ol>
+  <h3>Python solution</h3><pre></pre><p class="mu">Complexity: ${esc(p.tc)}</p>`:""}
+  <h3>AI help</h3><button class="b" data-m="full">Full explanation + code</button><button class="b alt" data-m="explain">Explain like I am a beginner</button><button class="b alt" data-m="java">Solve in Java / C++</button><button class="b alt" data-m="opt">Alternative approach</button><button class="b alt" data-m="follow">Interviewer follow-ups</button>
+  <div class="ans" hidden></div></div>`);
+  {const pe=box.querySelector("pre");if(pe)pe.textContent=p.code}
+  const out=box.querySelector(".ans"),ctx=`LeetCode problem: ${p.t}. ${p.q}`+(p.code?`\nStandard solution:\n${p.code}`:"");
+  const pr={full:"Explain this problem fully: the statement with a small example, the brute-force idea, the optimal idea in simple words, a step-by-step dry run, clean commented Python code, complexity, and common mistakes.",explain:"Explain this to a complete beginner with a small dry-run example, step by step, in simple words.",java:"Give a clean Java solution and a C++ solution with brief comments and complexity.",opt:"Show a brute-force approach, then a better one, and compare complexities. Explain why the better one works.",follow:"Act as a top MNC interviewer: give 4 follow-up questions (variations, edge cases, constraints) and short hints for each."};
+  box.querySelectorAll("button[data-m]").forEach(b=>b.onclick=async()=>{out.hidden=false;const f=b.dataset.m==="full";if(f){const c=store.get("sol",{})[p.t];if(c){out.textContent=c;return}}const t=await ai(ctx+"\n\n"+(f?FULLQ:pr[b.dataset.m]+" Keep it concise, plain text, no markdown tables."),out,b);if(t&&f){const s=store.get("sol",{});s[p.t]=t;store.set("sol",s)}});
+  {const cs=store.get("sol",{})[p.t];if(cs){out.hidden=false;out.textContent=cs}}
+  return box}
+function render(){statusChip();
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+  const m=$("#main");m.innerHTML="";
+  if(cur==="daily"){
+    const solved=store.get("solved",[]);
+    m.append(problem(todayI,true));
+    const d=el(`<div class="card"><button class="b">${solved.includes(todayI)?"Solved ✓ (tap to undo)":"Mark as solved"}</button><span class="mu"> ${solved.length} of ${P.length} problems solved</span></div>`);
+    d.querySelector("button").onclick=()=>{const s=store.get("solved",[]);const n=s.includes(todayI)?s.filter(x=>x!==todayI):[...s,todayI];store.set("solved",n);render()};
+    m.append(d)}
+  else if(cur==="all"){
+    const solved=store.get("solved",[]);
+    const cos=[...new Set(P.flatMap(p=>p.c))].sort();
+    const sel=el('<div class="card"><label class="mu">Filter by company</label><select></select></div>').firstChild;
+    const se=sel.querySelector("select");se.innerHTML='<option value="">All companies ('+P.length+' problems)</option>'+cos.map(c=>'<option'+(c===window.filt?' selected':'')+'>'+esc(c)+'</option>').join("");
+    se.onchange=()=>{window.filt=se.value;render()};m.append(sel,bulkCard());
+    const show=p=>!window.filt||p.c.includes(window.filt);
+    const w=el('<div class="list"></div>');
+    P.forEach((p,i)=>{if(!show(p))return;const b=document.createElement("button");b.className="row";b.innerHTML=`<span>${solved.includes(i)?"✓ ":""}${esc(p.t)} <span class="mu">· ${esc(p.c.join(", "))}</span></span><span class="${p.d}">${p.d}</span>`;b.onclick=()=>{pi=i;cur="one";render()};w.append(b)});
+    m.append(w)}
+  else if(cur==="one"){
+    const b=el('<button class="b alt">← All problems</button>');b.firstChild.onclick=()=>{cur="all";render()};
+    m.append(b.firstChild,problem(pi,false));document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x.dataset.k==="all"))}
+  else if(cur==="apt"){
+    let score=0,done=0;const head=el('<div class="card"><b>Aptitude practice</b> <span class="mu">– tap an answer to see the worked solution.</span> <div id="sc" class="mu">Score: 0/0</div></div>');m.append(head);
+    A.forEach((x,n)=>{const c=el(`<div class="card"><b>Q${n+1}.</b> ${esc(x.q)}<div></div><div class="ans" hidden></div></div>`);
+      const ob=c.children[0].children[1],ex=c.children[0].lastElementChild;let ans=false;
+      x.o.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>{if(ans)return;ans=true;done++;if(k===x.a)score++;b.classList.add(k===x.a?"ok":"no");ob.children[x.a].classList.add("ok");ex.hidden=false;ex.textContent=x.e;head.querySelector("#sc").textContent=`Score: ${score}/${done}`};ob.append(b)});m.append(c.firstChild)});
+    const g=el('<div class="card"><button class="b">Generate 5 fresh AI aptitude questions</button><div class="ans" hidden></div></div>');
+    const go=g.querySelector("button"),o=g.querySelector(".ans");go.onclick=()=>{o.hidden=false;ai("Generate 5 new aptitude questions of the type asked in TCS, Infosys, Wipro, Accenture and Cognizant campus tests (quant, logical, verbal mix). Give 4 options each, then the answer with a short worked solution. Plain text.",o,go)};m.append(g.firstChild)}
+  else if(cur==="tutor"){
+    const c=el(`<div class="card"><h2>AI Tutor</h2><p class="mu">Ask anything: a DSA concept, an error in your code, SQL, OS, DBMS, resume tips, HR answers.</p><textarea rows="4" placeholder="e.g. Explain how a heap works with an example"></textarea><button class="b">Ask</button><div class="ans" hidden></div></div>`);
+    const t=c.querySelector("textarea"),b=c.querySelector("button"),o=c.querySelector(".ans");
+    b.onclick=()=>{if(!t.value.trim())return;o.hidden=false;ai("You are a friendly senior mentor helping a fresher prepare for MNC placements. Explain simply with small examples, and code only when useful. Question: "+t.value,o,b)};m.append(c)}
+  else if(cur==="mock"){
+    const c=el(`<div class="card"><h2>Mock Interview</h2><p class="mu">An AI interviewer from a top MNC asks one question, then judges your answer honestly.</p>
+    <select><option>DSA (coding)</option><option>Aptitude and logical reasoning</option><option>CS fundamentals (OS, DBMS, CN, OOP)</option><option>HR and behavioural</option></select>
+    <button class="b">Give me a question</button><div class="ans" hidden id="q"></div>
+    <h3>Your answer</h3><textarea rows="6" placeholder="Type your approach or code here"></textarea><button class="b alt">Evaluate my answer</button><div class="ans" hidden id="ev"></div></div>`);
+    const [s,t]=[c.querySelector("select"),c.querySelector("textarea")],[b1,b2]=c.querySelectorAll("button"),q=c.querySelector("#q"),ev=c.querySelector("#ev");
+    b1.onclick=()=>{q.hidden=false;ev.hidden=true;ai("You are a strict but fair interviewer at a top MNC (Google/Amazon/Microsoft level, adjusted for a fresher). Category: "+s.value+". Ask exactly ONE question, medium difficulty, with any needed input/output example. Do not give the answer.",q,b1)};
+    b2.onclick=()=>{if(!q.textContent||!t.value.trim())return;ev.hidden=false;ai("You are the interviewer. Question asked:\n"+q.textContent+"\n\nCandidate answer:\n"+t.value+"\n\nEvaluate: score out of 10, what was good, mistakes, the ideal answer in simple words, and one follow-up question.",ev,b2)};m.append(c)}
+  else if(cur==="prov"){provUI(m)}else if(cur==="set"){settingsUI(m)}else if(cur==="set_old"){
+    const c=el(`<div class="card"><h2>AI Settings (Google Gemini)</h2><p class="mu">Follow these 5 steps. It is free and takes about 2 minutes:</p><ol><li>Open <b>aistudio.google.com/apikey</b> and sign in with any Google account.</li><li>Tap <b>Create API key</b> (pick or create a project when asked).</li><li>Copy the key. It starts with <b>AIza</b>.</li><li>Paste it in the box below and tap <b>Save</b>.</li><li>Tap <b>Test AI</b>. If you see a friendly reply, every AI button now works.</li></ol><p class="mu">The key stays only in this browser and is sent only to Google. Never post it publicly. The free plan has daily limits, so if you see a limit error just try again later.</p><p class="mu">API key</p><input id="gk" type="password" placeholder="Paste Gemini API key"><p class="mu">Model name</p><input id="gm" type="text"><button class="b">Save</button><button class="b alt" id="tt">Test AI</button><span class="mu" id="ok"></span><div class="ans" id="tr" hidden></div></div>`);
+    const gk=c.querySelector("#gk"),gm=c.querySelector("#gm");gk.value=store.get("gk","");gm.value=store.get("gm","gemini-2.5-flash");
+    c.querySelector("button").onclick=()=>{store.set("gk",gk.value.trim());store.set("gm",gm.value.trim()||"gemini-2.5-flash");c.querySelector("#ok").textContent=" Saved ✓"};const tb=c.querySelector("#tt"),tr=c.querySelector("#tr");tb.onclick=()=>{store.set("gk",gk.value.trim());store.set("gm",gm.value.trim()||"gemini-2.5-flash");tr.hidden=false;ai("Reply with one short friendly sentence confirming that you are working.",tr,tb)};m.append(c,el(`<div class="card"><h3>Put this site on your phone (free)</h3><ol><li>Create a free GitHub account and a new repository.</li><li>Upload the site file renamed to <b>index.html</b>.</li><li>In the repository open Settings, then Pages, choose the main branch and save.</li><li>Open the link GitHub gives you on your phone.</li><li>Use your browser menu and tap Add to Home Screen. Then add your key in this Settings tab once.</li></ol></div>`).firstChild)}
+  else if(cur==="road"){
+    const done=store.get("road",{});
+    m.append(el('<div class="card"><b>Your fresher roadmap</b><div class="mu">Tick items as you complete them. Progress is saved in this browser.</div></div>').firstChild);
+    R.forEach((r,ri)=>{const c=el(`<div class="card"><h2>${esc(r[0])}</h2></div>`).firstChild;
+      r[1].forEach((it,k)=>{const id=ri+"-"+k;const l=el(`<label class="ck"><input type="checkbox" ${done[id]?"checked":""}> <span>${esc(it)}</span></label>`).firstChild;l.querySelector("input").onchange=e=>{const d=store.get("road",{});d[id]=e.target.checked;store.set("road",d)};c.append(l)});m.append(c)})}
+  window.scrollTo(0,0)}
+tabs.forEach(([k,n])=>{const b=document.createElement("button");b.dataset.k=k;b.textContent=n;b.onclick=()=>{cur=k;render()};$("#nav").append(b)});
+render();
+</script>
+</body>
+</html>
